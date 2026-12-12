@@ -1,0 +1,21 @@
+services:
+  web:
+    image: ${WEB_RELEASE_IMAGE:?Set the static WordPress release image}
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=64m
+      - /run
+      - /var/www/html:size=1m
+    environment:
+      WORDPRESS_ENVIRONMENT_TYPE: production
+      WORDPRESS_DEBUG: "0"
+      WORDPRESS_DISABLE_CRON: "1"
+      WORDPRESS_ALTERNATE_CRON: "0"
+    ports: ["127.0.0.1:${WEB_PORT:-18081}:80"]
+    volumes:
+      - wp_uploads:/usr/src/wordpress/wp-content/uploads
+  db:
+    restart: unless-stopped
+volumes:
+  wp_uploads:

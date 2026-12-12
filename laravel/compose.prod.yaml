@@ -1,0 +1,32 @@
+x-release: &release
+  image: ${APP_RELEASE_IMAGE:?Set the FPM release image}
+  restart: unless-stopped
+  read_only: true
+  environment:
+    APP_ENV: production
+    APP_DEBUG: "false"
+    APP_CONFIG_CACHE: /tmp/laravel-config.php
+    CACHE_LARAVEL_CONFIG: "1"
+  security_opt: [no-new-privileges:true]
+  tmpfs:
+    - /tmp:mode=1777,size=64m
+  volumes:
+    - app_storage:/var/www/html/storage
+services:
+  web:
+    image: ${WEB_RELEASE_IMAGE:?Set the Nginx release image}
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    restart: unless-stopped
+    ports: ["127.0.0.1:${WEB_PORT:-18080}:80"]
+    volumes:
+      - app_storage:/var/www/html/storage:ro
+  app: *release
+  worker: *release
+  scheduler: *release
+  db:
+    restart: unless-stopped
+volumes:
+  app_storage:

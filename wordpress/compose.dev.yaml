@@ -1,0 +1,19 @@
+services:
+  web:
+    image: ${DEV_IMAGE:-dockerfoundation-wordpress-dev:local}
+    build:
+      context: ./docker
+      dockerfile: wordpress.Dockerfile
+      target: dev
+      args:
+        WORDPRESS_IMAGE: ${WORDPRESS_IMAGE:-wordpress:7.1.5-php8.5-apache}
+    environment:
+      WORDPRESS_ENVIRONMENT_TYPE: local
+      WORDPRESS_DEBUG: "1"
+      WORDPRESS_DISABLE_CRON: "${WP_DISABLE_CRON:-0}"
+      WORDPRESS_ALTERNATE_CRON: "${WP_ALTERNATE_CRON:-1}"
+    ports: ["127.0.0.1:${WEB_PORT:-18081}:80"]
+    volumes:
+      - wp_html:/var/www/html
+volumes:
+  wp_html:

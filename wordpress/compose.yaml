@@ -1,0 +1,60 @@
+x-runtime: &runtime
+  stop_grace_period: 30s
+  logging:
+    driver: local
+    options:
+      max-size: "10m"
+      max-file: "3"
+services:
+  web:
+    <<: *runtime
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${DB_NAME:-app}
+      WORDPRESS_DB_USER: ${DB_USER:-app}
+      WORDPRESS_DB_PASSWORD_FILE: /run/secrets/db_password
+      WORDPRESS_SALTS_FILE: /run/secrets/wp_salts
+      WORDPRESS_TABLE_PREFIX: ${WP_TABLE_PREFIX:-wp_}
+      WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
+    secrets: [db_password, wp_salts]
+    healthcheck:
+      test: ["CMD", "curl", "--max-time", "3", "-fsS", "-o", "/dev/null", "http://127.0.0.1/wp-login.php"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  db:
+    <<: *runtime
+    image: ${MYSQL_IMAGE:-mysql:9.7.4.1}
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-app}
+      MYSQL_USER: ${DB_USER:-app}
+      MYSQL_PASSWORD_FILE: /run/secrets/db_password
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
+      MYSQL_ROOT_HOST: localhost
+    secrets: [db_password, db_root_password]
+    volumes:
+      - db_data:/var/lib/mysql
+    stop_grace_period: 60s
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          MYSQL_PWD="$$(cat "$$MYSQL_PASSWORD_FILE")"
+          mysql --protocol=TCP --host=127.0.0.1 --user="$$MYSQL_USER"
+          --database="$$MYSQL_DATABASE" --execute="SELECT 1" >/dev/null
+      interval: 5s
+      timeout: 4s
+      start_period: 60s
+      retries: 12
+volumes:
+  db_data:
+secrets:
+  wp_salts:
+    file: ${WP_SALTS_FILE:?Set an absolute path to the WordPress salts JSON}
+  db_password:
+    file: ${DB_PASSWORD_FILE:?Set an absolute Linux path to the application DB password}
+  db_root_password:
+    file: ${DB_ROOT_PASSWORD_FILE:?Set an absolute Linux path to the MySQL root password}

@@ -1,0 +1,5 @@
+services:
+  web:
+    environment:
+      OC_BASE_URL: ${OC_TEST_URL:?Set the isolated test URL}
+    ports: !override ["127.0.0.1:${OC_TEST_PORT:?Set a free test port}:80"]

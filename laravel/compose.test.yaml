@@ -1,0 +1,29 @@
+services:
+  web:
+    profiles: [test-web]
+    ports: !reset []
+  app:
+    read_only: true
+    environment:
+      APP_ENV: testing
+      APP_DEBUG: "false"
+      DB_URL: ""
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      MAIL_MAILER: array
+      LARAVEL_STORAGE_PATH: /tmp/test-storage
+    volumes:
+      - type: bind
+        source: ${APP_SOURCE:?Set the absolute path to the Laravel checkout}
+        target: /var/www/html
+        read_only: true
+        bind:
+          create_host_path: false
+    tmpfs:
+      - /tmp:mode=1777,size=64m
+  worker:
+    profiles: [test-disabled-jobs]
+  scheduler:
+    profiles: [test-disabled-jobs]
+  vite:
+    profiles: [test-disabled-hmr]

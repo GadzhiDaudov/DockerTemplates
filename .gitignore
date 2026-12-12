@@ -1,0 +1,36 @@
+# Local workstation instructions
+/AGENTS.md
+/OWNER-WORKFLOW.md
+
+# Credentials and local environments
+.env
+.env.*
+!.env.example
+auth.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+secrets/
+.secrets/
+.docker/config.json
+
+# Dependencies, transient state and local outputs
+vendor/
+node_modules/
+.idea/
+.vscode/
+.codex/
+__pycache__/
+.phpunit.cache/
+*.log
+*.vhdx
+*.tar
+*.tar.gz
+*.zip
+*.sql
+*.sql.gz
+backups/
+reports/

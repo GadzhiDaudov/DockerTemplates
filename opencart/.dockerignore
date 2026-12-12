@@ -1,0 +1,9 @@
+**
+!docker/
+!docker/php.Dockerfile
+!docker/opencart.conf
+!docker/opencart.ini
+!docker/config.php
+!docker/bootstrap.php
+!docker/install.php
+!docker/production-check.php

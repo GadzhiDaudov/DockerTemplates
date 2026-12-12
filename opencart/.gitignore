@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+.secrets/
+auth.json
+.npmrc
+*.sql
+*.sql.gz

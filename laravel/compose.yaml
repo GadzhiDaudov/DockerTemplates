@@ -1,0 +1,88 @@
+x-runtime: &runtime
+  stop_grace_period: 30s
+  logging:
+    driver: local
+    options:
+      max-size: "10m"
+      max-file: "3"
+x-php: &php
+  <<: *runtime
+  depends_on:
+    db:
+      condition: service_healthy
+  environment:
+    APP_URL: ${APP_URL:?Set the application URL}
+    LOG_CHANNEL: stderr
+    DB_CONNECTION: mysql
+    DB_HOST: db
+    DB_PORT: "3306"
+    DB_DATABASE: ${DB_NAME:?Set the database name}
+    DB_USERNAME: ${DB_USER:?Set the database user}
+    DB_PASSWORD_FILE: /run/secrets/db_password
+    APP_KEY_FILE: /run/secrets/app_key
+    QUEUE_CONNECTION: database
+  secrets: [db_password, app_key]
+services:
+  web:
+    <<: *runtime
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  app:
+    <<: *php
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 9000) ? 0 : 1);"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  worker:
+    <<: *php
+    profiles: [jobs]
+    command: ["php", "artisan", "queue:work", "--tries=1", "--timeout=60", "--sleep=1"]
+    stop_signal: SIGTERM
+    stop_grace_period: 75s
+  scheduler:
+    <<: *php
+    profiles: [jobs]
+    command: ["php", "artisan", "schedule:work"]
+    stop_signal: SIGTERM
+    stop_grace_period: 75s
+    scale: 1
+  db:
+    <<: *runtime
+    image: ${MYSQL_IMAGE:?Set the MySQL image}
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:?Set the database name}
+      MYSQL_USER: ${DB_USER:?Set the database user}
+      MYSQL_PASSWORD_FILE: /run/secrets/db_password
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
+      MYSQL_ROOT_HOST: localhost
+    secrets: [db_password, db_root_password]
+    volumes:
+      - db_data:/var/lib/mysql
+    stop_grace_period: 60s
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          MYSQL_PWD="$$(cat "$$MYSQL_PASSWORD_FILE")"
+          mysql --protocol=TCP --host=127.0.0.1 --user="$$MYSQL_USER"
+          --database="$$MYSQL_DATABASE" --execute="SELECT 1" >/dev/null
+      interval: 5s
+      timeout: 4s
+      start_period: 60s
+      retries: 12
+volumes:
+  db_data:
+secrets:
+  app_key:
+    file: ${APP_KEY_FILE:?Set the absolute path to the application key}
+  db_password:
+    file: ${DB_PASSWORD_FILE:?Set the absolute path to the application DB password}
+  db_root_password:
+    file: ${DB_ROOT_PASSWORD_FILE:?Set the absolute path to the MySQL root password}

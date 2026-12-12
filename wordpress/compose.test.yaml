@@ -1,0 +1,6 @@
+services:
+  web:
+    environment:
+      WORDPRESS_ENVIRONMENT_TYPE: development
+      WORDPRESS_DISABLE_CRON: "1"
+      WORDPRESS_ALTERNATE_CRON: "0"

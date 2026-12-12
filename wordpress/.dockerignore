@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+.secrets
+auth.json
+.npmrc
+node_modules
+vendor
+*.sql
+*.sql.gz

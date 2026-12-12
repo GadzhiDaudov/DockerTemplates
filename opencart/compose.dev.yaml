@@ -1,0 +1,14 @@
+services:
+  web:
+    image: ${DEV_IMAGE:-dockerfoundation-opencart-dev:local}
+    build:
+      context: .
+      dockerfile: docker/php.Dockerfile
+      target: dev
+    volumes:
+      - type: bind
+        source: ${APP_SOURCE:?Set the absolute path to the OpenCart upload directory}
+        target: /var/www/html
+        read_only: true
+        bind:
+          create_host_path: false
