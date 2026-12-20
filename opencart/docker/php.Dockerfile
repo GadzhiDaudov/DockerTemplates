@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-ARG PHP_IMAGE=php:8.5.13-apache-trixie@sha256:256c25149bca6639f538ece3c5dda90684409227dec546b87ca174950569b8f1
+ARG PHP_IMAGE=php:8.5.14-apache-trixie@sha256:57464d447679ffd3b8524859cc54a00a9a506eed5f7be8d2c3c76ae7efbff812
 ARG COMPOSER_IMAGE=composer:2.11.3@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365
 FROM ${COMPOSER_IMAGE} AS composer
 FROM ${PHP_IMAGE} AS extensions

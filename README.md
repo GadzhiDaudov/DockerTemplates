@@ -10,6 +10,8 @@ Docker Compose profiles for Laravel, WordPress and OpenCart. Keep application co
 
 **OpenCart 4.1.0.4 — PUBLIC DEPLOYMENT BLOCKED.**
 
+**PHP security maintenance (2026-12-20).** Laravel and OpenCart target PHP 8.5.14. The official WordPress `7.1.5-php8.5-apache` image still contains PHP 8.5.13. WordPress security maintenance and the v0.1.1 release remain blocked until a compatible security-fixed base is available and verified. Existing applications must rebuild and verify their own runtime.
+
 ## Quick start and new projects
 
 Use Docker Engine with Docker Compose on Linux or Docker Desktop with Ubuntu WSL. Run the Bash examples from Linux. On Windows, keep the working checkout in the WSL filesystem. The Windows export is for file access.

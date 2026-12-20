@@ -1,4 +1,4 @@
-ARG PHP_IMAGE=php:8.5.13-fpm-bookworm
+ARG PHP_IMAGE=php:8.5.14-fpm-bookworm
 ARG COMPOSER_IMAGE=composer:2.11.3
 ARG NODE_IMAGE=node:26.14.0-bookworm-slim
 ARG NGINX_IMAGE=nginx:1.30.8-alpine-slim
