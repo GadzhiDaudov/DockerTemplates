@@ -10,7 +10,7 @@ Docker Compose profiles for Laravel, WordPress and OpenCart. Keep application co
 
 **OpenCart 4.1.0.4 — PUBLIC DEPLOYMENT BLOCKED.**
 
-**PHP security maintenance (2026-12-20).** Laravel and OpenCart target PHP 8.5.14. The official WordPress `7.1.5-php8.5-apache` image still contains PHP 8.5.13. WordPress security maintenance and the v0.1.1 release remain blocked until a compatible security-fixed base is available and verified. Existing applications must rebuild and verify their own runtime.
+**WordPress deployment restriction.** The current intermediate version is tagged `v0.1.1`. Laravel and OpenCart target PHP 8.5.14. The official WordPress `7.1.5-php8.5-apache` image still contains PHP 8.5.13. Keep this WordPress runtime off public deployments. The official base image update is planned for `v0.1.2` once a compatible security-fixed image is available and verified. Existing applications must rebuild and verify their own runtime.
 
 ## Quick start and new projects
 
@@ -37,4 +37,6 @@ Use `compose.yaml` with `compose.dev.yaml` for local work. `docker compose … s
 
 Append `compose.test.yaml` after the development overlay when using the project's own tests. Use a separate project name, env, database and volumes. For a deployment, use `compose.yaml` with `compose.prod.yaml` and the application's reviewed release images and secrets. Verify the target platform and stage the release before changing ingress. Back up the database, persistent files and configuration together and retain compatible images for rollback.
 
-See [configuration checks](CHECKS.md), [release history](CHANGELOG.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
+See [configuration checks](CHECKS.md) and the [release history](CHANGELOG.md).
+
+The original DockerTemplates source is under the [MIT License](LICENSE). See [third-party notices](THIRD-PARTY-NOTICES.md) for the terms of upstream components.
