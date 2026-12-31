@@ -1,6 +1,6 @@
 # WordPress
 
-Copy the [WordPress profile](../README.md#quick-start-and-new-projects) and run these commands from its Compose directory. Development uses the official WordPress Apache image with WP-CLI and persists the installation in `wp_html` and MySQL in `db_data`.
+Copy the [WordPress profile](../README.md#quick-start-and-new-projects) and run these commands from its Compose directory. Development uses the official WordPress 7.2 Apache image (`wordpress:7.2.0-php8.5-apache`, PHP 8.5.14) with WP-CLI and persists the installation in `wp_html` and MySQL in `db_data`. The release target uses the same base by default. Existing applications must rebuild and verify the image and review core compatibility before upgrading.
 
 ## Configure, install and stop
 

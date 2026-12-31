@@ -1,9 +1,9 @@
 # Changelog
 
-## Unreleased
+## v0.1.2
 
 - Prepare the repository for public distribution under the MIT license for the original infrastructure source. Use a neutral example source path for OpenCart and ignore local dependency credentials and database files.
-- Plan the official WordPress image update for `v0.1.2` once a compatible security-fixed base is available and verified.
+- Update the official WordPress base to `wordpress:7.2.0-php8.5-apache` (PHP 8.5.14) for `v0.1.2`. The PHP 8.5.13 deployment restriction remains applicable to the previous runtime. On 2026-12-31, the pulled base (`linux/amd64`, digest `sha256:3c32072a5633d6bb7ecaa3ed81f55c340c591523ea72622e53a1c8ab9b4f0f07`) and both dev/test and release images passed targeted runtime checks against MySQL 9.7.4.1 and WP-CLI 3.0.0, including fresh synthetic installations and HTTP 200 on the front page. Existing application upgrades and deployment remain separate acceptance steps.
 
 ## v0.1.1
 

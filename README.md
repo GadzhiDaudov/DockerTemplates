@@ -10,7 +10,7 @@ Docker Compose profiles for Laravel, WordPress and OpenCart. Keep application co
 
 **OpenCart 4.1.0.4 — PUBLIC DEPLOYMENT BLOCKED.**
 
-**WordPress deployment restriction.** The current intermediate version is tagged `v0.1.1`. Laravel and OpenCart target PHP 8.5.14. The official WordPress `7.1.5-php8.5-apache` image still contains PHP 8.5.13. Keep this WordPress runtime off public deployments. The official base image update is planned for `v0.1.2` once a compatible security-fixed image is available and verified. Existing applications must rebuild and verify their own runtime.
+**WordPress runtime.** The published intermediate tag `v0.1.1` uses `wordpress:7.1.5-php8.5-apache` with PHP 8.5.13; keep that runtime off public deployments. The `v0.1.2` template targets the official `wordpress:7.2.0-php8.5-apache` image with PHP 8.5.14. The updated dev/test and release images passed isolated local smoke checks. Existing applications must rebuild and verify their own runtime and WordPress core compatibility before deployment.
 
 ## Quick start and new projects
 

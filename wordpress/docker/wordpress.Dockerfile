@@ -1,4 +1,4 @@
-ARG WORDPRESS_IMAGE=wordpress:7.1.5-php8.5-apache
+ARG WORDPRESS_IMAGE=wordpress:7.2.0-php8.5-apache
 FROM ${WORDPRESS_IMAGE} AS runtime
 
 RUN apt-get update \

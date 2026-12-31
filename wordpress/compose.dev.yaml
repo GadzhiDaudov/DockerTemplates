@@ -6,7 +6,7 @@ services:
       dockerfile: wordpress.Dockerfile
       target: dev
       args:
-        WORDPRESS_IMAGE: ${WORDPRESS_IMAGE:-wordpress:7.1.5-php8.5-apache}
+        WORDPRESS_IMAGE: ${WORDPRESS_IMAGE:-wordpress:7.2.0-php8.5-apache}
     environment:
       WORDPRESS_ENVIRONMENT_TYPE: local
       WORDPRESS_DEBUG: "1"
